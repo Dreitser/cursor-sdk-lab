@@ -1,0 +1,206 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #0d1210;
+  --ink: #e8efe8;
+  --soft: #b7c4ba;
+  --muted: #8a978e;
+  --faint: #5f6b63;
+  --line: rgba(232, 239, 232, 0.1);
+  --panel: rgba(18, 26, 22, 0.72);
+  --user: rgba(214, 176, 106, 0.16);
+  --accent: #d6b06a;
+  --accent-soft: rgba(214, 176, 106, 0.45);
+  --glow-a: rgba(56, 120, 98, 0.28);
+  --glow-b: rgba(214, 176, 106, 0.12);
+}
+
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--ink);
+  --font-sans: var(--font-body);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body), ui-sans-serif, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.92em;
+}
+
+.atmosphere {
+  position: absolute;
+  inset: -20%;
+  background:
+    radial-gradient(45% 40% at 18% 12%, var(--glow-a), transparent 70%),
+    radial-gradient(40% 35% at 82% 18%, var(--glow-b), transparent 70%),
+    radial-gradient(50% 45% at 50% 88%, rgba(34, 58, 48, 0.5), transparent 75%),
+    linear-gradient(180deg, #101816 0%, #0d1210 45%, #0a100e 100%);
+  animation: drift 18s ease-in-out infinite alternate;
+}
+
+.grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.18;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+}
+
+@keyframes drift {
+  from {
+    transform: translate3d(-1.5%, -1%, 0) scale(1.02);
+  }
+  to {
+    transform: translate3d(1.5%, 1.2%, 0) scale(1.06);
+  }
+}
+
+.brand-mark {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: 520;
+  letter-spacing: -0.03em;
+}
+
+.eyebrow {
+  margin: 0 0 1rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.hero-title {
+  margin: 0;
+  max-width: 11ch;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(2.6rem, 8vw, 4.4rem);
+  font-weight: 480;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+
+.composer {
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background: color-mix(in srgb, var(--panel) 92%, transparent);
+  backdrop-filter: blur(18px);
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+.send-btn {
+  min-width: 5.5rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #111713;
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  padding: 0.7rem 1.05rem;
+  transition:
+    transform 180ms ease,
+    opacity 180ms ease,
+    background 180ms ease;
+}
+
+.send-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: #f3f7f3;
+}
+
+.send-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.voice-btn {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--soft);
+  transition:
+    color 160ms ease,
+    border-color 160ms ease,
+    background 160ms ease;
+}
+
+.voice-btn:hover:not(:disabled) {
+  color: var(--ink);
+  border-color: rgba(232, 239, 232, 0.22);
+}
+
+.voice-btn.is-live {
+  color: #111713;
+  background: var(--accent);
+  border-color: transparent;
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+.voice-btn:disabled {
+  opacity: 0.4;
+}
+
+.assistant-dot {
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 999px;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px rgba(214, 176, 106, 0.15);
+}
+
+.loader {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 999px;
+  border: 1.5px solid rgba(214, 176, 106, 0.25);
+  border-top-color: var(--accent);
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atmosphere,
+  .loader,
+  .voice-btn.is-live {
+    animation: none;
+  }
+}
